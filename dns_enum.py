@@ -52,15 +52,14 @@ def main():
         description='DNS Enumeration Tool',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog='''Examples:
-  python dns_enum.py -d example.com
-  python dns_enum.py -d example.com -t A,MX,NS
-  python dns_enum.py -d example.com -o results.json
-  python dns_enum.py -d example.com -t A,AAAA,MX -o output.json'''
+        python dns_enum.py -d example.com
+        python dns_enum.py -d example.com -t A,MX,NS
+        python dns_enum.py -d example.com -o results.json
+        python dns_enum.py -d example.com -t A,AAAA,MX -o output.json'''
     )
     
     parser.add_argument('-d', '--domain', required=True, help='Domain to query')
-    parser.add_argument('-t', '--types', default='A,AAAA,NS,CNAME,MX,PTR,TXT',
-                       help='Comma-separated record types (default: all)')
+    parser.add_argument('-t', '--types', default='A,AAAA,NS,CNAME,MX,PTR,TXT', help='Comma-separated record types (default: all)')
     parser.add_argument('-o', '--output', help='Output JSON file')
     
     args = parser.parse_args()
@@ -101,7 +100,7 @@ def main():
     
     # Summary
     found_count = sum(1 for records in results.values() 
-                     if records and not any("Error" in r or "timed out" in r.lower() or "does not exist" in r.lower() for r in records))
+    if records and not any("Error" in r or "timed out" in r.lower() or "does not exist" in r.lower() for r in records))
     print(f"\n{'='*50}")
     print(f"Summary: Found {found_count} out of {len(record_types)} record types")
     print(f"{'='*50}")
