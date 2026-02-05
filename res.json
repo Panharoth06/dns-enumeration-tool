@@ -1,0 +1,13 @@
+{
+    "domain": "itc.edu.kh",
+    "scan_time": "2026-02-05 23:45:25",
+    "records": {
+        "A": [
+            "103.142.5.2"
+        ],
+        "NS": [
+            "ns2.itc.edu.kh.",
+            "ns1.itc.edu.kh."
+        ]
+    }
+}
